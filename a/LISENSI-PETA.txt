@@ -1,0 +1,53 @@
+DATA PETA "BELAH BELAH JAKARTA" (berkas: peta.json)
+
+Berisi informasi dari OpenStreetMap, yang tersedia di bawah
+Open Database License (ODbL) 1.0.
+© OpenStreetMap contributors
+
+Sumber dan hak cipta : https://www.openstreetmap.org/copyright
+Teks lengkap lisensi : https://opendatacommons.org/licenses/odbl/1-0/
+
+Berkas peta.json adalah basis data turunan dari OpenStreetMap dan ikut
+dilisensikan di bawah ODbL 1.0. Siapa pun boleh menyalin, memakai, mengubah,
+dan menyebarkannya, gratis, asal mengikuti syarat ODbL: tetap menyebut
+OpenStreetMap contributors, dan turunannya memakai lisensi yang sama.
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. The derivative database peta.json is
+likewise made available under the ODbL 1.0.
+
+DIAMBIL
+25 Desember 2026, lewat Overpass API.
+
+CAKUPAN
+jl  = jalan layang Antasari
+sud = Jl. Jenderal Sudirman sampai Blok M
+gat = Jl. Gatot Subroto
+sim = Jl. TB Simatupang
+tol = tol dalam kota, Cawang sampai Tomang
+
+YANG DIUBAH
+- Jalur tiap rute disusun dari potongan jalan, lalu dihaluskan dan
+  dicatat arahnya tiap 20 meter.
+- Gedung dalam jarak 125 meter dari jalur diambil denahnya, disederhanakan,
+  dan posisinya ditulis relatif terhadap jalur.
+- Gedung di tengah jalan, yang terlalu kecil, atau bentuknya rusak dibuang.
+- JPO dan jalan layang yang melintang dicatat sebagai jarak dari awal rute.
+- Nama patokan dipilih dan sebagian diganti oleh pembuat game.
+
+ISI TIAP RUTE
+L   panjang rute (meter)
+H   arah jalan tiap 20 meter (derajat x 10, dari utara searah jarum jam)
+st  patokan: [nama, jarak dari awal dalam meter]
+jpo jarak tiap jembatan penyeberangan (meter)
+fo  jalan layang melintang: [awal, akhir] (meter)
+b   gedung, base64, little-endian, berurutan:
+      uint16  jarak sepanjang rute (meter + 100) x 4
+      int16   jarak ke samping (meter x 10, kanan positif)
+      uint8   tinggi / 1,5 meter (0 = tidak ada data)
+      uint8   jumlah titik denah
+      uint8   skala x 20
+      lalu tiap titik: int8 maju, int8 ke kanan, dikali skala (meter)
+
+Tinggi gedung yang tidak ada datanya dikira-kira oleh game waktu dijalankan
+dan tidak disimpan di berkas ini.
