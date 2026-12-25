@@ -1,6 +1,6 @@
 # belah
 
-**Belah belah Jakarta**: game satir 3D nerobos macet pakai strobo dan sirine. Main di browser, bisa di HP dan laptop.
+**Belah belah Jakarta**: sehari jadi starboy Jakarta. Game satir 3D nerobos macet pakai strobo dan sirine. Main di browser, bisa di HP dan laptop.
 
 ## Cara jalanin
 
@@ -16,6 +16,9 @@ Terus buka `http://localhost:8000`. Butuh internet buat ngambil three.js dan fon
 
 - `index.html`: seluruh kode game
 - `a/`: model mobil, tekstur, suara, dan data peta
+- `functions/api/[aksi].js`: server akun, checkpoint, dan papan skor. Jalan di Cloudflare Pages, datanya di D1 (binding `DB`, database `belah`)
+
+Tanpa server itu gamenya tetap jalan, skornya cuma kesimpen di perangkat masing-masing.
 
 ## Lisensi
 
