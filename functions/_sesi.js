@@ -5,7 +5,7 @@ export const sha = async t => heks(await crypto.subtle.digest('SHA-256', new Tex
 export const acak = n => heks(crypto.getRandomValues(new Uint8Array(n)));
 export async function olah(sandi, garam) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(sandi), 'PBKDF2', false, ['deriveBits']);
-  return heks(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(garam), iterations: 50000 }, k, 256));
+  return heks(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(garam), iterations: 10000 }, k, 256));
 }
 export const sama = (a, b) => { if (!a || !b || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; };
 export const ambil = async (DB, k) => (await DB.prepare('SELECT v FROM atur WHERE k=?').bind(k).first())?.v ?? null;
