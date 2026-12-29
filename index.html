@@ -1353,7 +1353,7 @@ function padat(main){const M=g.mobs.filter(v=>!v.out),a0=G.L+car.w/2+2,b0=G.r-ca
      g.v=Math.min(g.v,v.v);g.s-=oy}
     else if(v.sta)g.s+=oy;else{v.s-=oy;v.v=Math.min(v.v,g.v*.9)}}}
   if(!ada)break}}
-function maju(dt){if(g.cs)return majuCS(dt);const main=mode==='main';g.dt=dt;g.t+=dt;
+function maju(dt){for(const p of g.pop)p.t+=dt;g.pop=g.pop.filter(p=>p.t<.9);if(g.cs)return majuCS(dt);for(const b of g.bub)b.t+=dt;g.bub=g.bub.filter(b=>b.t<1.7);const main=mode==='main';g.dt=dt;g.t+=dt;
  for(const k of['inv','sita','kc','tc','shake','bub_t'])g[k]=Math.max(0,g[k]-dt);
  const on=main&&siap(inp.srn||hf)&&!g.mundur,nd=NADA[nada],lamp=main&&stb>0&&g.sita<=0,hbm=main&&!!(hb||inp.hb||adm&&on);g.on=on;{const d=main&&!!(adm&&on);if(d!==!!g.dms){g.dms=d;if(d&&!hb&&!inp.hb)sorot();remot()}}g.hbk=(g.hbk||0)+((hbm?1:0)-(g.hbk||0))*(1-Math.exp(-dt*22));let slk=0;
  if(on){g.aki-=(bas?9.8:8.5)*dt;if(g.aki<=0){g.aki=0;g.mundur=1;toast(hf?'Aki habis. Sirine nyala lagi sendiri abis ngecas.':'Aki habis, tunggu ngecas dulu.',2)}}else{g.aki=Math.min(100,g.aki+13*dt);if(g.aki>35)g.mundur=0}
@@ -1464,7 +1464,7 @@ function maju(dt){if(g.cs)return majuCS(dt);const main=mode==='main';g.dt=dt;g.t
  }
  g.mobs=M.filter(v=>v.kv||v.s>g.s-(v.nb?760:480)&&v.s<g.s+5600&&Math.abs(v.x)<700);
  isi();
- for(const p of g.pop)p.t+=dt;g.pop=g.pop.filter(p=>p.t<.9);for(const b of g.bub)b.t+=dt;g.bub=g.bub.filter(b=>b.t<1.7);
+ 
  if(tt>0&&(tt-=dt)<=0)toastEl.className=''}
 function polisi(){g.pol.st=1;mode='polisi';inp.srn=inp.hb=inp.rem=inp.gas=inp.gj=inp.jt=inp.jx=0;g.v=0;hf=0;remot();const kata=(s,o)=>kartuP('Diberentiin polisi',s,o),
  jalan=()=>{mode='main';g.inv=2.4;g.pol.w=0;g.pol.h=1;tampil();if(g.emo>=100)emosi(0)},akhir=(s,f)=>{f();hud();kata(s,[['Jalan lagi',jalan]])},tilang=()=>{g.skor=Math.round(g.skor*.85);g.sita=8};
