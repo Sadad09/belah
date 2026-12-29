@@ -28,11 +28,15 @@ export async function onRequest({ request, env, params }) {
   if (!DB) return jawab({ e: 'Penyimpanan belum siap.' }, 503);
   try {
     if (request.method === 'GET' && aksi === 'papan') {
-      const r = await DB.prepare('SELECT nama,top,mobil,rute FROM pemain WHERE top>0 ORDER BY top DESC,diubah ASC LIMIT 10').all();
+      const r = await DB.prepare('SELECT nama,top,mobil,rute FROM pemain WHERE top>0 AND sembunyi=0 ORDER BY top DESC,diubah ASC LIMIT 10').all();
       const n = new URL(request.url).searchParams.get('nama');
       let saya = null;
-      if (n && NAMA.test(n)) saya = await DB.prepare('SELECT top,(SELECT COUNT(*) FROM pemain q WHERE q.top>p.top)+1 AS ke FROM pemain p WHERE nama=? AND top>0').bind(n).first();
+      if (n && NAMA.test(n)) saya = await DB.prepare('SELECT top,(SELECT COUNT(*) FROM pemain q WHERE q.top>p.top AND q.sembunyi=0)+1 AS ke FROM pemain p WHERE nama=? AND top>0 AND sembunyi=0').bind(n).first();
       return jawab({ papan: r.results, saya });
+    }
+    if (request.method === 'GET' && aksi === 'atur') {
+      const r = await DB.prepare("SELECT k,v FROM atur WHERE k IN('tahap','kabar')").all(), a = Object.fromEntries(r.results.map(q => [q.k, q.v]));
+      return jawab({ tahap: +a.tahap || 100, kabar: a.kabar || '' });
     }
     if (request.method !== 'POST') return jawab({ e: 'Nggak ada.' }, 404);
     const o = request.headers.get('origin');
@@ -40,6 +44,13 @@ export async function onRequest({ request, env, params }) {
     const isi = await request.text();
     if (isi.length > 16000) return jawab({ e: 'Kegedean.' }, 413);
     const d = JSON.parse(isi || '{}');
+    if (aksi === 'jejak') {
+      // cuma hitungan harian, nggak nyimpen siapa yang buka
+      const k = { buka: 'buka', main: 'main' }[d.e];
+      if (!k) return jawab({ e: 'Nggak ada.' }, 400);
+      await DB.prepare(`INSERT INTO harian(hari,${k}) VALUES(?,1) ON CONFLICT(hari) DO UPDATE SET ${k}=${k}+1`).bind(new Date(kini + 252e5).toISOString().slice(0, 10)).run();
+      return jawab({ ok: 1 });
+    }
     if (aksi === 'daftar') {
       if (!NAMA.test(d.nama || '')) return jawab({ e: 'Pakai 3 sampai 14 huruf atau angka, tanpa spasi.' }, 400);
       if (LARANG.test(d.nama)) return jawab({ e: 'Nama itu nggak bisa dipakai.' }, 400);

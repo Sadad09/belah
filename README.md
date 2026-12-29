@@ -18,6 +18,9 @@ Terus buka `http://localhost:8000`. Butuh internet buat ngambil three.js dan fon
 - `a/`: model mobil, tekstur, suara, dan data peta
 - `functions/api/[aksi].js`: server akun, checkpoint, dan papan skor. Jalan di Cloudflare Pages, datanya di D1 (binding `DB`, database `belah`)
 
+- `uji.html`: versi yang lagi diuji, cuma kebuka buat admin di situsnya
+- `skema.sql`: tabel tambahan buat halaman admin
+
 Tanpa server itu gamenya tetap jalan, skornya cuma kesimpen di perangkat masing-masing.
 
 ## Lisensi
